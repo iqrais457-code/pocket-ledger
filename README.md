@@ -1,13 +1,23 @@
 # Pocket Ledger
 
-A lightweight personal money tracker that keeps four named records: received, spent, money you need to return, and money to be returned to you. Each section shows its own total and entry count.
+Track money received, spent, money you need to return, and money others need to return to you. Entries are recorded by name and each section displays its own total in Pakistani rupees (PKR).
 
-## Run it
+## Python desktop app
 
-Open `index.html` in a modern browser. No install or server is needed.
+The offline desktop app uses Python's built-in Tkinter and SQLite modules; it needs no package installation or internet connection.
 
-Entries and the selected currency are saved in that browser's local storage. They are not synced or backed up. Choose a currency in the top-right menu; PKR is the default.
+```bash
+python3 app.py
+```
 
-## Use it
+Entries are saved on this computer at `~/.pocket-ledger/ledger.sqlite3`. To back up your ledger, copy that file somewhere safe.
 
-Add an entry by selecting a section, entering a name and amount, and choosing a date. An optional note can help identify what the entry was for. Search by name or note, filter sections, and remove entries with the × button.
+Run the app tests with:
+
+```bash
+python3 -m unittest
+```
+
+## Browser version
+
+Open `index.html` in a browser to use the static web version. The browser version stores entries in that browser's local storage.
