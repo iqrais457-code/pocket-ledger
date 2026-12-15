@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <title>Pocket Ledger</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Pocket Ledger home">
+          <span class="brand-mark" aria-hidden="true">p</span>
+          <span>Pocket Ledger</span>
+        </a>
+        <label class="currency-picker">
+          <span>Currency</span>
+          <select id="currency" aria-label="Currency">
+            <option value="PKR">PKR ₨</option>
+            <option value="USD">USD $</option>
+            <option value="EUR">EUR €</option>
+            <option value="GBP">GBP £</option>
+            <option value="INR">INR ₹</option>
+            <option value="CAD">CAD $</option>
+            <option value="AUD">AUD $</option>
+          </select>
+        </label>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL MONEY OVERVIEW</p>
+          <h1>Keep every little thing<br><span>accounted for.</span></h1>
+          <p class="intro-copy">A clear view of what came in, went out, and what’s still between you and someone else.</p>
+        </div>
+        <div class="date-stamp" id="today"></div>
+      </section>
+
+      <section class="summary-grid" id="summary" aria-label="Totals by section"></section>
+
+      <section class="workspace">
+        <section class="entries-panel" aria-labelledby="entries-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR RECORDS</p>
+              <h2 id="entries-heading">Money, by person</h2>
+            </div>
+            <span class="entry-count" id="entry-count">0 entries</span>
+          </div>
+          <div class="filter-row">
+            <label class="search-box">
+              <span class="sr-only">Search by name</span>
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="search" type="search" placeholder="Find a name…" autocomplete="off">
+            </label>
+            <label class="sr-only" for="filter">Filter records</label>
+            <select id="filter" class="filter-select">
+              <option value="all">All sections</option>
+              <option value="received">Received</option>
+              <option value="spent">Spent</option>
+              <option value="owe">Need to return</option>
+              <option value="owed">To be returned</option>
+            </select>
+          </div>
+          <div class="entry-list" id="entry-list"></div>
+        </section>
+
+        <aside class="form-panel" aria-labelledby="form-heading">
+          <div class="form-heading">
+            <span class="form-icon" aria-hidden="true">＋</span>
+            <div>
+              <p class="eyebrow">ADD TO YOUR LEDGER</p>
+              <h2 id="form-heading">New entry</h2>
+            </div>
+          </div>
+          <form id="entry-form">
+            <label class="field-label" for="type">What’s this about?</label>
+            <select id="type" name="type" required>
+              <option value="received">Money received</option>
+              <option value="spent">Money spent</option>
+              <option value="owe">I need to return</option>
+              <option value="owed">To be returned to me</option>
+            </select>
+
+            <label class="field-label" for="name">Name</label>
+            <input id="name" name="name" type="text" maxlength="60" placeholder="Person or source" required>
+
+            <label class="field-label" for="amount">Amount</label>
+            <div class="amount-input">
+              <span id="currency-symbol" aria-hidden="true">$</span>
+              <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+
+            <label class="field-label" for="date">Date</label>
+            <input id="date" name="date" type="date" required>
+
+            <label class="field-label" for="note">Note <span class="optional">(optional)</span></label>
+            <input id="note" name="note" type="text" maxlength="120" placeholder="What was it for?">
+
+            <button class="submit-button" type="submit">Add entry <span aria-hidden="true">↗</span></button>
+            <p class="privacy-note"><span aria-hidden="true">▣</span> Your entries stay saved in this browser.</p>
+          </form>
+        </aside>
+      </section>
+      <footer>Small details add up. You’ve got this.</footer>
+    </main>
+  </body>
+</html>
